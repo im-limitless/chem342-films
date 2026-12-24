@@ -546,7 +546,7 @@ const story=[
 
 {title:'Replace the core you never use',dur:18,slide:'Lecture 1, slides 2 and 3',page:['metal','More: the core potential and its input'],job:['gen','ecpb'],
  text:'The ten innermost electrons of chromium sit so close to the nucleus that chemistry never disturbs them. An effective core potential replaces them with a fixed, fitted push and pull. Only 14 electrons are left to calculate.',
- more:'There is a second gain. Close to a heavy nucleus electrons move at a good fraction of the speed of light, which changes their energy. For heavy metals the fit already contains this effect. The price is that you can no longer ask about the core itself, for example its spectra or the metal’s own NMR (nuclear magnetic resonance) signal.',
+ more:'There is a second gain. Close to a heavy nucleus electrons move at a good fraction of the speed of light, which changes their energy. For heavy metals the fit already contains this effect; in LANL2DZ it starts one row below chromium. The price is that you can no longer ask about the core itself, for example its spectra or the metal’s own NMR (nuclear magnetic resonance) signal.',
  eq:[['Z=24\\;\\longrightarrow\\;Z_{\\text{eff}}=24-10=14','APP']],
  dots(p,put){const V=view(L(420,450),L(440,470),L(165,125),{yaw:p*.9,tilt:.2}),g=seg(p,.46,.6);for(let k=0;k<ND;k++){const q=V(...P3(CRD,k)),c=k<960,f=seg(p,.04+.1*rn[k],.12+.1*rn[k]);put(k,q[0],q[1],c?'J':'el',(c?.7*(1-g):.55)*f*safe(q[1]),c?2:2.4)}},
  draw(p){const X=L(420,450),Y=L(440,470),g=seg(p,.46,.6),k=L(165,125);disc(X,Y,k*.4,'T',g*.28);ring(X,Y,k*.4,'T',4,g);text('core potential',X,Y+L(255,200),{s:L(29,33),w:700,c:'T',a:g});text(g>.5?'+14':'+24',X,Y,{s:L(26,26),w:700,c:'ink',a:seg(p,.3,.4)});

@@ -262,7 +262,7 @@ title
 O atom, 3P ground state
 
 0 3
-O  0.0 0.0 0.0</code><span>Hund’s rule: four electrons in three 2p orbitals leave two unpaired. With <code>0 1</code> the atom comes out 64 kcal/mol too high with B3LYP. The real excited state lies 45 kcal/mol up.</span></div>
+O  0.0 0.0 0.0</code><span>Hund’s rule: four electrons in three 2p orbitals leave two unpaired. With <code>0 1</code> the atom comes out 65 kcal/mol too high with B3LYP. The real excited state lies 45 kcal/mol up.</span></div>
 </div>
 <h2>When an anion is real</h2>
 <p>The extra electron is far from the nuclei. Without wide functions, the + and ++ or the prefix aug-, the basis set squeezes it. Use the same wide basis set for the molecule and the anion.</p>
@@ -333,7 +333,7 @@ ______ × 27.2114 = ______ eV</code><span>Finish it on paper. Which sign means t
 <div><code>findstr /C:"Normal termination" *.log</code><span>Two for every Opt Freq job.</span></div>
 <div><code>findstr /C:"SCF Done" *.log</code><span>In an optimisation the <b>last</b> line counts.</span></div>
 <div><code>findstr /C:"Zero-point correction" *.log</code><span>Only for molecules.</span></div>
-<div><code>findstr /C:"Multiplicity" *.log</code><span>An oxygen atom that ran as a singlet costs you 64 kcal/mol.</span></div>
+<div><code>findstr /C:"Multiplicity" *.log</code><span>An oxygen atom that ran as a singlet costs you 65 kcal/mol.</span></div>
 </div>
 <h3>The table you hand in</h3>
 <div class="scroll"><table>
@@ -461,7 +461,7 @@ ______ × 27.2114 = ______ eV</code><span>Finish it on paper. Which sign means t
 <h1>Check yourself</h1>
 <p>Say your answer aloud, then open the model answer.</p>
 <details><summary>Your D<sub>e</sub> for water is 218.2 and a table lists 219.3 kcal/mol. A friend says B3LYP/6-31G(d) is excellent. What do you say?</summary><p>That the two numbers are not the same quantity. The table gives D<sub>0</sub>, your 218.2 is D<sub>e</sub>. Take the zero-point energy away first, then compare, then enlarge the basis set and see whether the number stays. Only after that can you say how good the method is.</p></details>
-<details><summary>Your D<sub>0</sub> of water is about 64 kcal/mol higher than that of everybody else at the same level. Where do you look first?</summary><p>At the oxygen atom. With multiplicity 1 its energy is 64 kcal/mol too high, and the atomisation energy with it. Search the log for “Multiplicity”.</p></details>
+<details><summary>Your D<sub>0</sub> of water is about 65 kcal/mol higher than that of everybody else at the same level. Where do you look first?</summary><p>At the oxygen atom. With multiplicity 1 its energy is 65 kcal/mol too high, and the atomisation energy with it. Search the log for “Multiplicity”.</p></details>
 <details><summary>You enlarge the basis set. The ionisation energy moves by 0.02 eV, the atomisation energy by 9 kcal/mol. “The basis set is large enough,” says a friend. For which number?</summary><p>For the ionisation energy only: 0.02 eV is less than 0.5 kcal/mol. The atomisation energy is still moving and needs a larger set, or a composite method, before you quote it. Test the quantity that you report, not the basis set as such.</p></details>
 <details><summary>Koopmans gives 13.6 eV with one calculation. Hartree–Fock with two calculations gives 10.9 eV and should be better. Measured: 12.62. Why is it worse?</summary><p>Koopmans has two errors of opposite sign. Letting the electrons relax removes one of them and leaves the other, the missing correlation, alone. A step towards the truth can move the number away from it.</p></details>
 <details><summary>A paper reports an electron affinity of −0.4 eV for a molecule, with a very large basis set. What do you ask?</summary><p>If the anion is bound at all. A negative value says that the electron would rather leave. Ask for the energy of the highest occupied orbital of the anion, and if the value still climbs towards zero with more diffuse functions.</p></details>
@@ -739,7 +739,7 @@ const story=[
   const a=seg(p,.44,.52),b=seg(p,.6,.68),xa=this.X(W9.ip.koop),xb=this.X(W9.ip.dhf),xc=this.X(12.36),ya=(this.Y(0)+this.Y(1))/2,yc=(this.Y(1)+this.Y(2))/2;arrow(xa,ya,xb,ya,'K',5,a,17);arrow(xb,yc,xc,yc,'T',5,b,17);if(!port){text('the others pull in: '+num(W9.ip.dhf-W9.ip.koop,1),xb-22,ya,{s:28,w:500,c:'K',al:'right',a});text('correlation: '+plus(12.36-W9.ip.dhf),xb-22,yc,{s:28,w:500,c:'T',al:'right',a:b})}else{text('pull in: '+num(W9.ip.dhf-W9.ip.koop,1),xb-16,ya,{s:29,w:500,c:'K',al:'right',a});text('correlation: '+plus(12.36-W9.ip.dhf),xb-16,yc,{s:29,w:500,c:'T',al:'right',a:b})}}},
 
 {title:'Electrons without a partner',dur:18,slide:'Lecture 1, slides 4 and 5, and Tutorial 7',page:['electron','More: open shells and spin'],job:['mult','s2'],
- text:'The atoms and the ion have unpaired electrons. Tell the program how many, through the multiplicity, and it gives spin-up and spin-down electrons their own orbitals. Oxygen is the trap: its ground state has two unpaired electrons. Force all of them into pairs and the atom comes out 64 kcal/mol too high.',
+ text:'The atoms and the ion have unpaired electrons. Tell the program how many, through the multiplicity, and it gives spin-up and spin-down electrons their own orbitals. Oxygen is the trap: its ground state has two unpaired electrons. Force all of them into pairs and the atom comes out 65 kcal/mol too high.',
  more:'Each dot cloud shows only the unpaired electrons, calculated. The check in the output is the line &lt;S**2&gt;. It should be S(S + 1): 0.75 for one unpaired electron, 2.00 for two. A clearly larger value is called spin contamination, and the energy is then not usable. A real oxygen atom needs 45 kcal/mol for the paired state; B3LYP overdoes it.',
  eq:[['\\langle\\hat S^2\\rangle=S(S+1)','LAW']],
  c(i){return port?[[160,450,740][i],395]:[[185,500,815][i],375]},
@@ -751,7 +751,7 @@ const story=[
   const x0=L(1130,120),yl=L(655,1010),yh=L(385,815),f=seg(p,.58,.66),h=seg(p,.7,.8);if(!port)line(1005,190,1005,730,'line',2);else line(50,712,850,712,'line',2);
   text('the four 2p electrons of O',L(1300,330),L(205,-99),{s:29,w:700,a:f});bx(x0,yl,[2,1,1],'good',f);line(x0-10,yl+12,x0+196,yl+12,'good',5,f);text('triplet: right',x0+93,yl+L(50,48),{s:L(28,31),w:700,c:'good',a:f});
   const yy=mix(yl,yh,h);bx(x0,yy,[2,2,0],'bad',h>.02?h:0);line(x0-10,yy+12,x0+196,yy+12,'bad',5,h);text('all paired: wrong',L(x0+93,x0+220),L(yh-86,yh-20),{s:L(28,31),w:700,c:'bad',al:L('center','left'),a:seg(p,.78,.84)});
-  const xa=L(1395,560),e=seg(p,.8,.88);arrow(xa,(yl+yh)/2,xa,yl+10,'ink',4,e,14);arrow(xa,(yl+yh)/2,xa,yh+14,'ink',4,e,14);text('+64',xa+22,(yl+yh)/2-L(12,14),{s:L(42,44),w:700,c:'bad',al:'left',a:e});text('kcal/mol',xa+22,(yl+yh)/2+L(28,30),{s:L(26,29),c:'bad',al:'left',a:e})}},
+  const xa=L(1395,560),e=seg(p,.8,.88);arrow(xa,(yl+yh)/2,xa,yl+10,'ink',4,e,14);arrow(xa,(yl+yh)/2,xa,yh+14,'ink',4,e,14);text('+65',xa+22,(yl+yh)/2-L(12,14),{s:L(42,44),w:700,c:'bad',al:'left',a:e});text('kcal/mol',xa+22,(yl+yh)/2+L(28,30),{s:L(26,29),c:'bad',al:'left',a:e})}},
 
 {title:'One electron too many',dur:18,slide:'Lecture 1, slide 6, and Tutorial 7',page:['electron','More: when an anion is real'],job:['anion','ahomo'],
  text:'Now add an electron. The OH radical has an empty place for it and holds it tightly. Water has no empty place. Give the program better functions far from the nuclei, and the electron moves further and further out. It is trying to leave.',
@@ -861,7 +861,7 @@ const map2={title:'Take the atomisation energy apart',
   cold('<p>Eight electrons. Two of them have no partner.</p>',k=>mini(k,190,104,()=>{dotsAt(420,i=>[52+PULL[4][3*(i*4)]*26,50-PULL[4][3*(i*4)+1]*26],'J',.5,1.3);atom(52,50,8,'O');for(let j=0;j<3;j++){box(104+j*28,38,25,25,{c:'J',lw:2,r:3});spinUp(j?116+j*28:110,50,17,'one',1);if(!j)spinDn(123,50,17,'one',1)}})),
   cold('<p><code>#P UB3LYP/6-31G(d)</code></p><p><code>0 3</code> : no charge, multiplicity 3. No <code>Opt</code> and no <code>Freq</code>: an atom has no shape.</p>'),
   cold('<div class="num">−75.060623 <small>E<sub>h</sub></small></div><p>&lt;S**2&gt; should be close to 2.00.</p>'),
-  cold('<p>Type <code>0 1</code> and all electrons are forced into pairs. The atom comes out 64 kcal/mol too high, and so does your answer.</p>')]},
+  cold('<p>Type <code>0 1</code> and all electrons are forced into pairs. The atom comes out 65 kcal/mol too high, and so does your answer.</p>')]},
  {name:'Two hydrogen atoms',color:'gold',cards:[
   cold('<p>One electron each. The simplest atom there is.</p>',k=>mini(k,190,104,()=>{for(const[x,o]of[[55,NO],[135,NO+NH1]]){const s=o===NO?1:-1;dotsAt(210,i=>{const q=P3(PULL[4],o+i);return[x+(q[0]-s*2.5*Math.sin(HA))*30,50-(q[1]+2.5*Math.cos(HA))*30]},'T',.6,1.4);atom(x,50,6,'H')}})),
   cold('<p><code>#P UB3LYP/6-31G(d)</code></p><p><code>0 2</code> : one unpaired electron.</p>'),

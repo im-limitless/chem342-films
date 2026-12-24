@@ -179,7 +179,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14.5px;paddi
 <tr><td class="n">0.03</td><td>the usual choice, 0.02 to 0.03</td><td class="n">96%</td></tr>
 <tr><td class="n">0.005</td><td>huge balloons; everything overlaps</td><td class="n">99.9%</td></tr>
 </tbody></table></div>
-<p>As a rule of thumb the usual choice keeps about 90% or more inside. Orbitals that reach far out keep less.</p>
+<p>The usual choice keeps more than 95% of this orbital inside. Orbitals that reach far out keep less.</p>
 <div class="note"><p><b>In a report.</b> Write the isovalue next to the method: “HOMO of water, B3LYP/6-31G(d), isovalue 0.03”. Never compare two orbitals drawn at different isovalues.</p></div>
 </article>
 
@@ -530,7 +530,7 @@ const story=[
 
 {title:'The isovalue sets the size',dur:18,slide:'Lecture 1, slide 2',page:['file','More: try every isovalue'],job:['cube'],
  text:'To draw a surface, choose a value and join all points where the orbital has that value. This number is the isovalue. A small isovalue gives a big balloon, a large one gives tight lobes. It is the same orbital each time.',
- more:'The percentage says how much of the orbital lies inside the surface, for this water orbital. The usual choice of 0.02 to 0.03 keeps about 90% or more inside. So size on a picture is a choice, not physics. Write the isovalue under every picture, and compare two orbitals only at the same isovalue.',
+ more:'The percentage says how much of the orbital lies inside the surface, for this water orbital. The usual choice of 0.02 to 0.03 keeps more than 95% of it inside. So size on a picture is a choice, not physics. Write the isovalue under every picture, and compare two orbitals only at the same isovalue.',
  eq:[['|\\psi(\\mathbf r)|=\\text{isovalue}','DEF']],
  st(p){const u=2*cl((p-.25)/.55),i=Math.min(1,u|0);return[i,seg(u-i,.25,.75)]},
  V(p){return view(L(470,450),L(420,480),L(128,125),{yaw:.75+.5*p,tilt:.1})},

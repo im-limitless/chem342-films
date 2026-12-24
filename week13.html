@@ -248,7 +248,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14.5px;paddi
 <div class="scroll"><table><thead><tr><th></th><th>Force field</th><th>Machine-learned potential</th><th>Ab initio molecular dynamics</th></tr></thead><tbody>
 <tr><td>Where the force comes from</td><td>five fitted terms</td><td>a flexible function, trained on thousands of quantum calculations</td><td>a density functional calculation at every step</td></tr>
 <tr><td>Typical size</td><td>100 000 atoms</td><td>thousands of atoms</td><td>200 atoms</td></tr>
-<tr><td>Typical length</td><td>up to a microsecond</td><td>nanoseconds</td><td>30 to 100 picoseconds in a week</td></tr>
+<tr><td>Typical length</td><td>up to a microsecond</td><td>nanoseconds</td><td>100 to 300 picoseconds in a week (steps of 0.5 femtoseconds, no break)</td></tr>
 <tr><td>Can bonds break?</td><td>no</td><td>yes, if the training contained it</td><td>yes</td></tr>
 <tr><td>Main danger</td><td>numbers used where they were not fitted</td><td>a confident wrong answer outside its training</td><td>too short to average well; and every error of the functional, at every step</td></tr>
 </tbody></table></div>
@@ -682,7 +682,7 @@ const story=[
 
 {title:'Put the electrons back, and pay',dur:19,slide:'Lecture 1, slides 4, 9 and 10',page:['time','More: three ways to get the force'],job:['aimd'],
  text:'A spring never breaks, so a force field cannot do chemistry. The cure is to solve for the electrons again at every step. It costs about a million times more per step.',
- more:'Dynamics with quantum mechanics at every step is called ab initio molecular dynamics, AIMD. With 64 water molecules it gives about 30 to 100 picoseconds in a week. The newest road is a machine-learned potential: a flexible function trained on thousands of quantum calculations. It is nearly as fast as a force field and can break bonds, but only bonds of a kind it has seen in training. Outside its training it gives a confident wrong answer.',
+ more:'Dynamics with quantum mechanics at every step is called ab initio molecular dynamics, AIMD. With 64 water molecules it gives about 100 to 300 picoseconds in a week, running without a break. The newest road is a machine-learned potential: a flexible function trained on thousands of quantum calculations. It is nearly as fast as a force field and can break bonds, but only bonds of a kind it has seen in training. Outside its training it gives a confident wrong answer.',
  eq:[['\\mathbf F_A=-\\nabla_A E[\\text{nuclei}]','DEF']],
  fr(){return port?{x:120,y:270,w:720,h:225}:{x:140,y:240,w:560,h:440}},
  row(i){return port?[95,700+i*140]:[900,265+i*185]},
@@ -690,7 +690,7 @@ const story=[
  draw(p){const B=this.fr(),G=frame(B,.8,3.2,0,160,{xt:[1,1.5,2,2.5,3],yt:[0,50,100,150],fx:v=>num(v,1),tx:'one O–H bond of water, Å',ty:'energy, kcal/mol'}),P=[];for(let r=.8;r<3.2;r+=.02){const e=W.oh.k*(r-.97)**2;if(e<158)P.push([G.X(r),G.Y(e)])}
   curve(P,'J',5,seg(p,.03,.1));curve(W.oh.r.map((r,i)=>[r,W.oh.e[i]]).filter(q=>q[0]>=.8&&q[1]<158).map(q=>[G.X(q[0]),G.Y(q[1])]),'K',4,seg(p,.12,.2));
   text('spring',G.X(L(1.62,1.62)),G.Y(146),{s:L(29,32),w:700,c:'J',al:'left',a:seg(p,.05,.12)});text('with electrons',G.X(2.0),G.Y(L(84,80)),{s:L(29,32),w:700,c:'K',al:'left',a:seg(p,.16,.24)});text('the bond breaks',G.X(2.0),G.Y(L(66,50)),{s:L(27,30),c:'K',al:'left',a:seg(p,.2,.28)});
-  const N=[['Force field','100 000 atoms, about a microsecond','J',6.1],['Quantum, every step (AIMD)','200 atoms, 30 to 100 picoseconds','el',2],['Machine-learned','thousands of atoms, nanoseconds','T',3.5]],s=L(46,40);
+  const N=[['Force field','100 000 atoms, about a microsecond','J',6.1],['Quantum, every step (AIMD)','200 atoms, 100 to 300 picoseconds','el',2.2],['Machine-learned','thousands of atoms, nanoseconds','T',3.5]],s=L(46,40);
   text('what one week of computing buys',L(1200,450),L(172,618),{s:L(29,33),w:700,a:seg(p,.34,.4)});
   N.forEach(([a,b,c,l],i)=>{const[x,y]=this.row(i),f=seg(p,.38+i*.17,.46+i*.17),ga=GA;GA=ga*f;const O=[x,y-s*.3],H=[[x+s*.76,y+s*.3],[x-s*.76,y+s*.3]];
    if(i===0)H.forEach(h=>spring(...O,...h,'J',3.5,6,7));else H.forEach(h=>line(...O,...h,'soft',5,.9));
