@@ -4,7 +4,21 @@ Short animated films for CHEM 342, Fundamentals of Computational Chemistry and M
 
 **Watch them here: https://im-limitless.github.io/chem342-films/**
 
-The first films will be added soon.
+- [Week 1: Ten electrons nobody can solve](https://im-limitless.github.io/chem342-films/week01.html)
+- [Week 2: How a computer finds the electrons in water](https://im-limitless.github.io/chem342-films/week02.html)
+- [Week 3: Electrons that dodge](https://im-limitless.github.io/chem342-films/week03.html)
+- [Week 4: Water finds its shape](https://im-limitless.github.io/chem342-films/week04.html)
+- [Week 5: Water never stands still](https://im-limitless.github.io/chem342-films/week05.html)
+- [Week 6: Over the pass](https://im-limitless.github.io/chem342-films/week06.html)
+- [Week 7: Water meets water](https://im-limitless.github.io/chem342-films/week07.html)
+- [Week 8: Water and light](https://im-limitless.github.io/chem342-films/week08.html)
+- [Week 9: Taking water to pieces](https://im-limitless.github.io/chem342-films/week09.html)
+- [Week 10: When one picture is not enough](https://im-limitless.github.io/chem342-films/week10.html)
+- [Week 11: What is real in the picture?](https://im-limitless.github.io/chem342-films/week11.html)
+- [Week 12: From output to spectrum](https://im-limitless.github.io/chem342-films/week12.html)
+- [Week 13: From one molecule to a surface](https://im-limitless.github.io/chem342-films/week13.html)
+- [Week 14: What can be computed, and how well](https://im-limitless.github.io/chem342-films/week14.html)
+- [Week 15: Telling the story of a calculated number](https://im-limitless.github.io/chem342-films/week15.html)
 
 ## Credit and license
 
