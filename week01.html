@@ -163,11 +163,12 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14.5px;paddi
 <section id="v-pages" hidden><nav class="side" id="side" aria-label="Pages"></nav><div id="arts">
 <article id="plan" data-nav="Before you compute">
 <h1>Before you compute</h1>
-<p>A calculation always gives a number. The work is to know whether the number answers your question. The whole course is three questions.</p>
+<p>A calculation always gives a number. The work is to know whether the number answers your question. The whole course is four questions.</p>
 <ol>
 <li><b>What can be computed?</b> Which property, for which size of molecule, with which method.</li>
 <li><b>At what cost?</b> Seconds on a laptop, or a month on a cluster.</li>
 <li><b>How much should I trust it?</b> The error that a method makes for that property, and the cases where it simply fails.</li>
+<li><b>What can it not tell us?</b> What the calculation leaves out, and what still needs an experiment.</li>
 </ol>
 <h2>Plan: five questions, in this order</h2>
 <ol>
@@ -533,13 +534,13 @@ const MEM=['','8 kB','8 MB','8 GB','8 TB','8 PB','8 × 10^{18} bytes','8 × 10^{
 const WAYS=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 
 const story=[
-{title:'Three questions first',dur:15,slide:'Lecture 1, slide 1',page:['plan','More: before you compute'],job:['route','geom'],
- text:'This is one water molecule. Its ten electrons are drawn as a cloud of dots. Someone says: we will just compute it. Ask three things first: what can be computed, at what cost, and how much should I trust the answer?',
- more:'The whole course is these three questions. The answers on the right come from the calculation on water that you will run yourself in week 2.',
- V(p){return view(L(400,450),L(400,480),L(200,150),{yaw:-.5+p*.9,tilt:.12})},
+{title:'Four questions first',dur:17,slide:'Lecture 1, slide 1',page:['plan','More: before you compute'],job:['route','geom'],
+ text:'This is one water molecule. Its ten electrons are drawn as a cloud of dots. Someone says: we will just compute it. Ask four things first: what can be computed, at what cost, how much should I trust the answer, and what can it not tell us?',
+ more:'The whole course is these four questions. The answers on the right come from the calculation on water that you will run yourself in week 2.',
+ V(p){return view(L(400,450),L(400,400),L(200,150),{yaw:-.5+p*.9,tilt:.12})},
  dots(p,put){const V=this.V(p);for(let k=0;k<ND;k++){const f=seg(p,.02+.18*rn[k],.1+.18*rn[k]),q=V(...P3(WAT,k));put(k,q[0],q[1],'el',inside(q[0],q[1])?.7*f:0,2.6)}},
  draw(p){molecule(this.V(p),L(200,150),{lab:1});
-  [['What can be computed?','its shape, its vibrations, its energy'],['At what cost?','about one minute on a lab PC'],['How much should I trust it?','O–H bond: 0.969 Å; measured: 0.958 Å']].forEach(([a,b],i)=>{const f=seg(p,.26+i*.2,.36+i*.2),x=L(850,60),y=L(270,790)+i*L(155,115);
+  [['What can be computed?','its shape, its vibrations, its energy'],['At what cost?','about one minute on a lab PC'],['How much should I trust it?','O–H bond: 0.969 Å; measured: 0.958 Å'],['What can it not tell us?','how the liquid behaves: this is one molecule']].forEach(([a,b],i)=>{const f=seg(p,.22+i*.17,.32+i*.17),x=L(850,60),y=L(210,682)+i*L(150,108);
    text(String(i+1),x,y+L(20,20),{s:L(76,72),w:700,c:'C',al:'left',a:f});text(a,x+L(80,75),y,{s:L(38,38),w:700,al:'left',a:f});text(b,x+L(80,75),y+L(48,46),{s:L(29,33),al:'left',c:'el',a:f})})}},
 
 {title:'Every step loses something',dur:17,slide:'Lecture 1, slide 2',page:['trust','More: the four layers'],job:['route'],
