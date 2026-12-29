@@ -1,9 +1,10 @@
 # CHEM 342 concept films
 
-Short animated films for CHEM 342, Fundamentals of Computational Chemistry and Molecular Modelling, at Qatar University. There is one film for each week, and each film is a single web page.
+Short animated films for CHEM 342, Fundamentals of Computational Chemistry and Molecular Modelling, at Qatar University. There is one film for each week, and Film 0 to watch before the first quantum lecture. Each film is a single web page.
 
 **Watch them here: https://im-limitless.github.io/chem342-films/**
 
+- [Film 0: Before the first quantum lecture](https://im-limitless.github.io/chem342-films/week00.html)
 - [Week 1: Ten electrons nobody can solve](https://im-limitless.github.io/chem342-films/week01.html)
 - [Week 2: How a computer finds the electrons in water](https://im-limitless.github.io/chem342-films/week02.html)
 - [Week 3: Electrons that dodge](https://im-limitless.github.io/chem342-films/week03.html)
