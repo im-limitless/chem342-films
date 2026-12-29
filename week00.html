@@ -462,7 +462,7 @@ const story=[
   const a=seg(p,.5,.57),w=L(760,760),X=x-w/2,Y=L(578,745);box(X,Y,w,L(92,100),{c:'line',f:'panel',a,r:6,lw:3});text('H–H bond, from a table',X+36,Y+L(46,50),{s:L(36,35),al:'left',a,halo:0});text('436 '+KJ,X+w-36,Y+L(46,50),{s:L(42,42),w:700,al:'right',a,halo:0});
   word('bond enthalpy','the energy it takes to pull one mole of these bonds apart',seg(p,.62,.68));ask('The number is known. But what happens inside?',p,.82)}},
 
-{title:'What happens inside?',dur:18,slide:'section 5',page:['six','More: the story in six ideas'],
+{title:'What happens inside?',dur:18,slide:'section 1',page:['six','More: the story in six ideas'],
  text:'Inside are two nuclei and two electrons. Opposite charges attract: that holds the pair together. Equal charges repel: that pushes it apart. Which side wins depends on where the electrons are.',
  more:'There is nothing else in the molecule: four particles, four attractions and two repulsions, and the motion of the particles. The force is the ordinary electric one, strong when charges are close and weak when they are far apart. The balls only mark the particles. Their sizes and places are not real.',
  dots(p,put){const s=L(235,190);for(let k=0;k<ND;k++){const[x,y]=pair(k,Z.R,1);put(k,L(800,450)+x*s,L(430,540)-y*s,'el',.16*low(L(430,540)-y*s,L(745,1040)),2.7)}},
@@ -557,7 +557,7 @@ const story=[
   text('hydrogen, lowest wave',L(c[0],175),Y+L(78,82),{s:L(28,29),c:'soft',a:b});text('the same wave comes back',L(c[2],690),Y+L(78,82),{s:L(28,29),c:'good',w:700,a:o});if(port)text('E = −1312 '+KJ+', the lowest step of scene 6',450,Y+150,{s:32,w:700,c:'C',a:o});
   word('Hamiltonian, Ĥ','the operator for the energy',seg(p,.74,.8));ask('And when two atoms meet?',p,.86)}},
 
-{title:'What changes when two atoms meet?',dur:24,slide:'section 6',page:['six','More: the story in six ideas'],
+{title:'What changes when two atoms meet?',dur:24,slide:'section 5',page:['six','More: the story in six ideas'],
  text:'Back to our two atoms. Where their waves overlap, they add up to one new wave around both nuclei. Both electrons share it, and the energy goes down. That is the bond.',
  more:'The left picture shows the wave of one electron, called an orbital. Both electrons of H₂ have this same wave, which is allowed because their spins are opposite. Spin is a property that every electron has, with only two possible values, called up and down. An orbital has room for one of each. Why does the energy go down? It is a balance of everything in scene 2 and of the motion: each electron is now pulled by two nuclei. If the nuclei come closer than 0.74 Å, the energy rises again, because their repulsion wins. The curve on the right is calculated, with the nuclei held still. Its depth is not exactly the 436 kJ/mol of the table, because real nuclei always vibrate a little. Waves of opposite sign would cancel in the middle, and then there is no bond.',
  R(p){return mix(3.6,Z.R,seg(p,.08,.52))}, k(){return L(135,150)}, x(){return L(410,450)}, y(){return L(535,565)},
@@ -570,7 +570,7 @@ const story=[
   text(L('two separate atoms','separate atoms'),b.x+b.w,V(0)-L(26,24),{s:L(27,30),c:'soft',al:'right'});curve(D,'line',4);curve(D.filter(q=>q[0]>=X(R)-1),'C',7);disc(X(R),V(I(R)),L(14,14),'C');text('the bond',X(Z.R)+L(100,120),V(-457.4)+L(-6,-4),{s:L(34,35),w:700,c:'C',al:'left',a:seg(p,.56,.62)});
   word('orbital','the wave of one electron, with room for two electrons',seg(p,.66,.72));ask('Can we solve the equation for this pair?',p,.85)}},
 
-{title:'Can we solve the equation for this pair?',dur:19,slide:'section 5',page:['hydrogen','More: how hard is the easiest atom?'],
+{title:'Can we solve the equation for this pair?',dur:19,slide:'section 6',page:['hydrogen','More: how hard is the easiest atom?'],
  text:'With one electron the equation can be solved exactly. With two, nobody has found an exact formula: the electrons repel each other, so the best wave of one depends on where the other one is. So we approximate.',
  more:'The page “How hard is the easiest atom?” shows the road through hydrogen in six stops, and the three lucky breaks that make it possible. It is there for the curious; you do not need to follow the details. The dashed red line is what takes the luck away. It is there in every molecule, and it is the reason why this course exists. As before, the balls only mark the particles.',
  dots(p,put){nul(put)},
@@ -580,7 +580,7 @@ const story=[
    N.forEach(q=>ball(...q,38*s,'+',MAR,h));E.forEach(q=>ball(...q,29*s,'−',NAVY,h));text('two electrons',x,L(200,640),{s:L(36,38),w:700,a:h});text('the electrons repel each other',x,L(608,948),{s:L(31,33),w:500,c:'bad',a:seg(p,.54,.6)});text('no exact formula',x,L(654,990),{s:L(36,38),w:700,c:'bad',a:seg(p,.64,.7)})}
   text('so we approximate, with a computer',L(800,450),L(728,1038),{s:L(36,36),w:700,a:seg(p,.74,.79)});ask('How close does a computer get to the 436?',p,.86)}},
 
-{title:'How close does a computer get to the 436?',dur:21,slide:'section 5',page:['six','More: the story in six ideas'],
+{title:'How close does a computer get to the 436?',dur:21,slide:'section 6',page:['six','More: the story in six ideas'],
  text:'Very close. If each electron feels only the average of the other, we get 327. If the electrons may also avoid each other, we get 435. This course is about taking such steps, and knowing how far to trust them.',
  more:'All three numbers are bond enthalpies of H₂ at 298 K, in kJ/mol. The first calculation is called Hartree–Fock (week 2). The second adds what the average leaves out, called electron correlation (week 3). For two electrons this can be done almost completely, and what is still missing is less than 1 kJ/mol. For larger molecules every step costs far more, so we have to choose. That is why each week we ask what can be computed, at what cost, how far to trust it, and what it cannot tell us.',
  dots(p,put){const s=L(150,120);for(let k=0;k<ND;k++){const[x,y]=pair(k,Z.R,1);const X=L(270,450)+x*s,Y=L(420,360)-y*s;put(k,X,Y,'el',.7*(port?low(Y,470)*seg(Y,140,165):low(X,545)),2.7)}},
